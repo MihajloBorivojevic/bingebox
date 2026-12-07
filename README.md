@@ -1,62 +1,62 @@
 # BingeBox
 
-Streaming-style web aplikacija za pregled filmova i serija, napravljena u Next.js-u. Podaci o naslovima se čitaju iz Supabase (Postgres) baze.
+A streaming-style web app for browsing movies and TV shows, built with Next.js. Title data is read from a Supabase (Postgres) database.
 
-## Funkcionalnosti
+## Features
 
-- Hero slajder sa istaknutim filmovima (automatska rotacija)
-- Redovi: Continue Watching, Trending Now, Popular Movies, TV Shows
-- Pretraga po naslovu
-- Filtriranje po žanru i minimalnoj IMDb oceni
-- Sortiranje: najnovije, najstarije, najbolje ocenjeno, A–Z
-- Odvojeni prikazi za filmove i serije
+- Hero slider with featured titles (auto-rotating)
+- Rows: Continue Watching, Trending Now, Popular Movies, TV Shows
+- Search by title
+- Filter by genre and minimum IMDb rating
+- Sort by newest, oldest, highest rated, or A–Z
+- Separate views for movies and TV shows
 
-## Tehnologije
+## Tech stack
 
-| Oblast | Korišćeno |
+| Area | Used |
 | --- | --- |
 | Framework | [Next.js](https://nextjs.org) 16 (App Router) |
 | UI | React 19 |
-| Jezik | TypeScript |
-| Baza | [Supabase](https://supabase.com) (PostgreSQL) |
-| Klijent za bazu | `@supabase/supabase-js` |
-| Stilovi | CSS (`app/globals.css`) |
+| Language | TypeScript |
+| Database | [Supabase](https://supabase.com) (PostgreSQL) |
+| Database client | `@supabase/supabase-js` |
+| Styling | Plain CSS (`app/globals.css`) |
 | Linting | ESLint (`eslint-config-next`) |
 
-## Kako radi
+## How it works
 
-- `app/page.tsx` je server komponenta. Pri svakom zahtevu povlači podatke iz Supabase-a preko `lib/queries.ts` i prosleđuje ih klijentskoj komponenti.
-- `components/HomeClient.tsx` je klijentska komponenta sa logikom pretrage, filtera i sortiranja.
-- `contexts/AppContext.tsx` čuva stanje interfejsa (sekcija, pretraga, filteri, sortiranje).
-- Baza ima dve tabele (`supabase/schema.sql`):
-  - `titles` – filmovi i serije, grupisani poljem `section` (`continue_watching`, `trending`, `popular_movies`, `tv_shows`)
-  - `featured_movies` – naslovi za Hero slajder
-- Row Level Security je uključen: javnost može samo da čita (`select`), upis nije dozvoljen.
-- Slike postera su u `public/posters/`, a u bazi se čuvaju samo putanje.
+- `app/page.tsx` is a server component. On every request it fetches data from Supabase through `lib/queries.ts` and passes it to a client component.
+- `components/HomeClient.tsx` is a client component that handles search, filtering, and sorting.
+- `contexts/AppContext.tsx` holds UI state (section, search, filters, sorting).
+- The database has two tables (see `supabase/schema.sql`):
+  - `titles` – movies and TV shows, grouped by the `section` column (`continue_watching`, `trending`, `popular_movies`, `tv_shows`)
+  - `featured_movies` – titles for the hero slider
+- Row Level Security is enabled: the public can only read (`select`); writes are not allowed.
+- Poster images live in `public/posters/`; the database stores only their paths.
 
-## Struktura projekta
+## Project structure
 
 ```
-app/            Next.js stranice i layout
-components/     UI komponente (Hero, MovieRow, MovieCard, TopNav, Sidebar...)
-contexts/       React context za stanje aplikacije
-lib/            Supabase klijent i upiti
-types/          TypeScript tipovi
-public/         Slike (posteri, covers)
-supabase/       schema.sql i seed.sql
+app/            Next.js pages and layout
+components/     UI components (Hero, MovieRow, MovieCard, TopNav, Sidebar...)
+contexts/       React context for app state
+lib/            Supabase client and queries
+types/          TypeScript types
+public/         Images (posters, covers)
+supabase/       schema.sql and seed.sql
 ```
 
-## Pokretanje lokalno
+## Getting started
 
-1. Instaliraj zavisnosti:
+1. Install dependencies:
 
    ```bash
    npm install
    ```
 
-2. Napravi Supabase projekat, pa u **SQL Editor**-u pokreni redom `supabase/schema.sql` i `supabase/seed.sql`.
+2. Create a Supabase project, then run `supabase/schema.sql` followed by `supabase/seed.sql` in the **SQL Editor**.
 
-3. Kopiraj `.env.example` u `.env.local` i upiši svoje vrednosti:
+3. Copy `.env.example` to `.env.local` and fill in your values:
 
    ```bash
    cp .env.example .env.local
@@ -67,26 +67,26 @@ supabase/       schema.sql i seed.sql
    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
    ```
 
-   Koristi samo **publishable** ključ. Pristup podacima ograničavaju RLS politike. **Secret / service_role ključ nikada ne stavljaj u kod ni u `.env.local` ove aplikacije.**
+   Use the **publishable** key only. Access to data is restricted by RLS policies. **Never put the secret / service_role key in the code or in this app's `.env.local`.**
 
-4. Pokreni razvojni server:
+4. Start the development server:
 
    ```bash
    npm run dev
    ```
 
-   Aplikacija je na [http://localhost:3000](http://localhost:3000).
+   The app runs at [http://localhost:3000](http://localhost:3000).
 
-## Skripte
+## Scripts
 
-| Komanda | Opis |
+| Command | Description |
 | --- | --- |
-| `npm run dev` | razvojni server |
-| `npm run build` | produkcioni build |
-| `npm run start` | pokretanje produkcionog build-a |
-| `npm run lint` | ESLint provera |
+| `npm run dev` | development server |
+| `npm run build` | production build |
+| `npm run start` | run the production build |
+| `npm run lint` | ESLint check |
 
-## Bezbednost
+## Security
 
-- `.env.local` je u `.gitignore` i ne ide na GitHub. U repozitorijumu je samo `.env.example` sa praznim vrednostima.
-- Baza dozvoljava isključivo čitanje preko javnog (`anon`) pristupa.
+- `.env.local` is in `.gitignore` and is never committed. The repository only contains `.env.example` with placeholder values.
+- The database allows read-only access for public (`anon`) requests.

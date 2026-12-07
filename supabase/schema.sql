@@ -1,12 +1,12 @@
--- Šema za movies_app. Pokreni u Supabase SQL Editor-u, pa zatim seed.sql.
+-- Schema for movies_app. Run in the Supabase SQL Editor, then run seed.sql.
 
 create table if not exists public.titles (
   id           bigint generated always as identity primary key,
   section      text    not null check (section in ('continue_watching','trending','popular_movies','tv_shows')),
-  position     int     not null,            -- redosled unutar sekcije
+  position     int     not null,            -- order within the section
   title        text    not null,
   sub          text    not null,
-  image        text    not null,            -- putanja u public/ (npr. /posters/dark.png)
+  image        text    not null,            -- path inside public/ (e.g. /posters/dark.png)
   genre        text    not null,
   year         int     not null,
   type         text    not null check (type in ('movie','tv')),
@@ -30,14 +30,14 @@ create table if not exists public.featured_movies (
   description  text not null
 );
 
--- Javno čitanje, bez upisa
+-- Public read-only access
 alter table public.titles          enable row level security;
 alter table public.featured_movies enable row level security;
 
 create policy "public read titles"   on public.titles          for select using (true);
 create policy "public read featured" on public.featured_movies for select using (true);
 
--- Pravo čitanja za javni (anon) i prijavljeni (authenticated) role
+-- Read privileges for the public (anon) and authenticated roles
 grant usage on schema public to anon, authenticated;
 grant select on public.titles          to anon, authenticated;
 grant select on public.featured_movies to anon, authenticated;

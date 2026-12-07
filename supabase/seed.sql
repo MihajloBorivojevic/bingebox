@@ -1,4 +1,4 @@
--- Seed: generisano iz lib/data.ts
+-- Seed data for movies_app. Run after schema.sql.
 
 insert into public.titles (section, position, title, sub, image, genre, year, type, imdb_rating, duration, description, badge, progress) values
   ('continue_watching', 0, 'The Last of Us', 'S2 E3 • 31m left', '/posters/theLastOfUs.png', 'Drama', 2025, 'tv', 8.7, '2 Seasons', null, null, 72),
